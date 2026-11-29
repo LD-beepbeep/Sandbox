@@ -3,108 +3,91 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f4ed" />
-    <meta name="description" content="Check a domain name and compare clear, renewal-aware .com prices from trusted registrars." />
+    <meta name="theme-color" content="#f6f7f5" />
+    <meta name="description" content="Search domain names, compare euro price guides, and find Belgian and European registrars." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
-    <title>Domain Scout — Find your domain, for less</title>
+    <title>Domain Scout — Search & compare domains</title>
   </head>
   <body>
     <header class="topbar">
       <a class="brand" href="#" aria-label="Domain Scout home">
-        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>domain<span class="brand-dot">.</span>scout</span>
+        <span class="brand-mark" aria-hidden="true">d.</span>
+        <span>domain scout</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#compare">Compare prices</a>
-        <a href="#reviews">Reviews</a>
-      </nav>
-      <a class="top-cta" href="#search">Find a domain <span aria-hidden="true">↗</span></a>
+      <span class="header-note"><span aria-hidden="true">●</span> Made for Europe</span>
     </header>
 
     <main>
-      <section class="hero" id="search">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> A BETTER HOME FOR YOUR NEXT BIG IDEA</div>
-          <h1>Your next idea<br />deserves a <span>great domain.</span></h1>
-          <p>Check availability. Compare what you’ll pay now and later. Find a registrar that feels right.</p>
-        </div>
-        <div class="hero-decoration" aria-hidden="true">
-          <div class="sun"><span>find<br />your<br />place</span><i>✳</i></div>
-          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
-        </div>
+      <section class="search-panel" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR NEXT DOMAIN STARTS HERE</p>
+        <h1 id="page-title">Find your corner<br />of the internet.</h1>
+        <p class="intro">Search a name. Compare prices. Pick the place that feels right.</p>
 
         <form class="search-box" id="domain-form">
-          <label class="sr-only" for="domain-input">Enter a domain name</label>
+          <label class="sr-only" for="domain-input">Search for a domain name</label>
           <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="domain-input" name="domain" type="text" placeholder="Type a name, like kindred.com" autocomplete="url" spellcheck="false" />
-          <button type="submit">Search domains <span aria-hidden="true">→</span></button>
+          <input id="domain-input" name="domain" type="text" placeholder="Try a name, like kindred" autocomplete="off" spellcheck="false" />
+          <button type="submit">Search <span aria-hidden="true">→</span></button>
         </form>
-        <p class="search-hint"><span aria-hidden="true">✦</span> Try a name you love. We’ll check the registry and find a good place to buy it.</p>
+        <p class="search-hint">Search a name or a full domain. We’ll check availability and show alternatives.</p>
       </section>
 
       <section class="results" id="compare" aria-labelledby="results-title">
-        <div class="section-top">
+        <div class="section-heading">
           <div>
-            <p class="section-kicker">THE SHORTLIST <span>01 — 07</span></p>
-            <h2 id="results-title">Good names. Better prices.</h2>
+            <p class="eyebrow">DOMAIN OPTIONS</p>
+            <h2 id="results-title">Pick an extension</h2>
           </div>
-          <div class="result-meta">
-            <span class="domain-chip" id="searched-domain">.COM PRICE SNAPSHOT</span>
-            <span class="sort-label">SORTED BY RENEWAL PRICE <span aria-hidden="true">↓</span></span>
-          </div>
+          <p id="result-message" class="result-message" role="status" aria-live="polite">Start with a search to check availability.</p>
         </div>
-        <div class="result-note" id="result-message" role="status" aria-live="polite">
-          Prices shown are indicative .com rates. Search a name to check its registry status.
+        <div class="extension-list" id="extension-list" aria-label="Alternative domain extensions"></div>
+      </section>
+
+      <section class="prices" aria-labelledby="prices-title">
+        <div class="section-heading price-heading">
+          <div>
+            <p class="eyebrow">COMPARE REGISTRARS</p>
+            <h2 id="prices-title">Prices in euros</h2>
+          </div>
+          <button class="refresh-button" id="refresh-prices" type="button" aria-label="Refresh euro conversion rate">Refresh EUR conversion <span aria-hidden="true">↻</span></button>
+        </div>
+        <p class="price-caption" id="price-caption">.com guide prices · approximate EUR conversion · per year</p>
+        <div class="provider-tools" aria-label="Filter and sort registrars">
+          <label class="provider-search-label" for="provider-search">Find a registrar</label>
+          <input id="provider-search" type="search" placeholder="Search name or country" autocomplete="off" />
+          <label class="sr-only" for="provider-sort">Sort registrars</label>
+          <select id="provider-sort">
+            <option value="first">Lowest first year</option>
+            <option value="renewal">Lowest renewal</option>
+            <option value="name">Name A–Z</option>
+          </select>
+          <label class="sr-only" for="provider-region">Filter by location</label>
+          <select id="provider-region"><option value="all">All locations</option></select>
+          <label class="filter-toggle"><input id="priced-only" type="checkbox" /> Price guides only</label>
+          <label class="filter-toggle"><input id="favorites-only" type="checkbox" /> Saved only <span id="favorite-count">0 saved</span></label>
+          <span class="provider-count" id="provider-count" aria-live="polite"></span>
+          <button class="clear-filters" id="clear-filters" type="button">Clear filters</button>
         </div>
         <div class="provider-list" id="provider-list" aria-live="polite"></div>
-        <p class="price-disclaimer">Indicative USD pricing; promos, taxes, and registry fees may change. Always confirm the final price with the registrar. Availability checks use public registry data and aren’t a guarantee of purchase.</p>
-        <div class="source-row">
-          <span>PRICE SNAPSHOT <b>·</b> NOV 2026</span>
-          <a href="https://www.best-domain-registrars.com/com-price-increase-2026/" target="_blank" rel="noopener noreferrer">See pricing source <span aria-hidden="true">↗</span></a>
-        </div>
+        <p class="price-disclaimer">
+          Price guides are indicative, not live checkout quotes. We convert published USD reference prices to EUR using the latest available reference rate; euro-listed offers are shown as published. Promotions, VAT and renewal prices can differ—check the registrar’s live quote before buying.
+        </p>
       </section>
 
-      <section class="trust-strip" aria-label="How Domain Scout works">
-        <div class="trust-item">
-          <span class="trust-icon mint" aria-hidden="true">↗</span>
-          <span><b>Know the renewal</b><small>No first-year price surprises.</small></span>
+      <section class="provider-note" aria-label="More European registrars">
+        <div>
+          <p class="eyebrow">MORE PLACES TO LOOK</p>
+          <h2>Belgian &amp; European registrars</h2>
+          <p>These providers don’t publish a shared live pricing feed, so check the current quote on their sites.</p>
         </div>
-        <div class="trust-item">
-          <span class="trust-icon peach" aria-hidden="true">◎</span>
-          <span><b>Check the registry</b><small>A quick signal before you click through.</small></span>
-        </div>
-        <div class="trust-item">
-          <span class="trust-icon lavender" aria-hidden="true">♡</span>
-          <span><b>Read real reviews</b><small>Go straight to independent feedback.</small></span>
-        </div>
-      </section>
-
-      <section class="reviews" id="reviews" aria-labelledby="reviews-title">
-        <div class="review-heading">
-          <div>
-            <p class="section-kicker">A LITTLE PEACE OF MIND <span>BEFORE YOU BUY</span></p>
-            <h2 id="reviews-title">Don’t just take our word for it.</h2>
-          </div>
-          <p>See what customers are saying on independent review sites. We link you straight to the source — no made-up star scores, no cherry-picked quotes.</p>
-        </div>
-        <div class="review-grid" id="review-grid"></div>
-      </section>
-
-      <section class="bottom-cta">
-        <div class="bottom-star" aria-hidden="true">✳</div>
-        <div><p class="section-kicker">THE INTERNET COULD USE YOUR IDEA</p><h2>Go on. Make it real.</h2></div>
-        <a href="#search">Find your domain <span aria-hidden="true">↗</span></a>
+        <div class="regional-links" id="regional-links"></div>
       </section>
     </main>
 
     <footer>
-      <a class="brand footer-brand" href="#" aria-label="Domain Scout home">
-        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>domain<span class="brand-dot">.</span>scout</span>
-      </a>
-      <span>Independent picks for your little corner of the internet.</span>
-      <span class="footer-note">Prices can change. Check at checkout.</span>
+      <a class="brand footer-brand" href="#" aria-label="Domain Scout home"><span class="brand-mark" aria-hidden="true">d.</span><span>domain scout</span></a>
+      <span>Prices change. Always confirm the total at checkout.</span>
     </footer>
     <script src="script.js"></script>
   </body>
