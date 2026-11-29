@@ -1,0 +1,312 @@
+:root {
+  --ink: #f3f0e8;
+  --muted: #aaa99f;
+  --line: rgba(255, 255, 255, 0.12);
+  --glass: rgba(12, 13, 18, 0.72);
+  --accent: #c7ff67;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 76% 44%, rgba(95, 118, 92, 0.11), transparent 22rem),
+    radial-gradient(circle at 20% 80%, rgba(92, 79, 120, 0.08), transparent 25rem),
+    #090a10;
+  font-family: "Manrope", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+#field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.topbar {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+  padding: 0 5.5vw;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+}
+
+.brand-mark {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  box-shadow: inset 4px 0 0 var(--accent);
+  transform: rotate(-25deg);
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 180ms, background 180ms;
+}
+
+.icon-button:hover,
+.icon-button[aria-pressed="true"] {
+  border-color: rgba(199, 255, 103, 0.5);
+  background: rgba(199, 255, 103, 0.08);
+}
+
+.icon-button svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 88px 5.5vw 0;
+  pointer-events: none;
+}
+
+.hero {
+  position: absolute;
+  left: 11.5vw;
+  top: 29%;
+  max-width: 760px;
+  pointer-events: auto;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(199, 255, 103, 0.8);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.eyebrow b {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(58px, 7.2vw, 112px);
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+  font-weight: 400;
+}
+
+h1 em {
+  color: var(--accent);
+  font-family: "Newsreader", serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  width: 310px;
+  margin: 32px 0 0 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.controls {
+  position: absolute;
+  right: 5.5vw;
+  top: 29%;
+  width: 232px;
+  pointer-events: auto;
+  border-top: 1px solid var(--line);
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  min-height: 58px;
+  border-bottom: 1px solid var(--line);
+}
+
+.control-label {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) var(--fill, 41%), var(--line) var(--fill, 41%));
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 8px;
+  height: 8px;
+  margin-top: -3.5px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(199, 255, 103, 0.5);
+}
+
+.segmented {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.segmented button {
+  padding: 7px 5px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  cursor: pointer;
+  transition: color 180ms;
+}
+
+.segmented button[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+footer {
+  position: fixed;
+  z-index: 3;
+  left: 5.5vw;
+  right: 5.5vw;
+  bottom: 0;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+}
+
+.mouse-icon {
+  position: relative;
+  width: 10px;
+  height: 15px;
+  margin-right: 9px;
+  border: 1px solid var(--muted);
+  border-radius: 7px;
+}
+
+.mouse-icon::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  width: 1px;
+  height: 3px;
+  background: var(--accent);
+}
+
+@keyframes pulse {
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+@media (max-width: 900px) {
+  .hero { left: 7vw; top: 24%; }
+  .controls { top: auto; bottom: 92px; right: 7vw; width: 210px; }
+  h1 { font-size: clamp(54px, 10vw, 82px); }
+}
+
+@media (max-width: 620px) {
+  body { overflow-y: auto; }
+  .topbar { height: 70px; padding: 0 24px; }
+  main { min-height: 100svh; padding: 70px 24px 0; }
+  .hero { left: 24px; right: 24px; top: 22%; }
+  h1 { font-size: clamp(48px, 15vw, 68px); }
+  .intro { width: 280px; }
+  .controls {
+    left: 24px;
+    right: 24px;
+    bottom: 82px;
+    width: auto;
+  }
+  .control-row { min-height: 48px; }
+  footer { left: 24px; right: 24px; height: 58px; }
+  .hint { display: none; }
+}
