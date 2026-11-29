@@ -3,128 +3,109 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#08090e" />
-    <meta name="description" content="Turn a podcast, radio show or song into an original audio-reactive visual. All processing happens in your browser." />
+    <meta name="theme-color" content="#f5f4ed" />
+    <meta name="description" content="Check a domain name and compare clear, renewal-aware .com prices from trusted registrars." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
-    <title>AFTERTONE — Sound into somewhere</title>
+    <title>Domain Scout — Find your domain, for less</title>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Aftertone home">
-        <span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span>AFTERTONE<span class="brand-slash">/</span><small>VISUAL STUDIO</small></span>
+      <a class="brand" href="#" aria-label="Domain Scout home">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>domain<span class="brand-dot">.</span>scout</span>
       </a>
-      <div class="topbar-meta"><span class="local-indicator"></span> LOCAL ENGINE <span class="meta-slash">/</span> NO UPLOADS</div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#compare">Compare prices</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <a class="top-cta" href="#search">Find a domain <span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
-      <section class="intro">
-        <div class="intro-copy">
-          <p class="eyebrow"><span class="eyebrow-star">✳</span> YOUR SOUND, SOMEWHERE NEW</p>
-          <h1>Give sound<br />a <em>world</em> of its own.</h1>
-          <p class="intro-description">Turn a radio piece, podcast or field recording into a living visual. Shape it here. Take it with you.</p>
+      <section class="hero" id="search">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> A BETTER HOME FOR YOUR NEXT BIG IDEA</div>
+          <h1>Your next idea<br />deserves a <span>great domain.</span></h1>
+          <p>Check availability. Compare what you’ll pay now and later. Find a registrar that feels right.</p>
         </div>
-        <div class="intro-aside">
-          <div class="orbit-stamp"><span>MAKE THE<br />INVISIBLE<br />VISIBLE</span><b>✳</b></div>
-          <p>AN EXPERIMENT IN<br />LISTENING DIFFERENTLY</p>
+        <div class="hero-decoration" aria-hidden="true">
+          <div class="sun"><span>find<br />your<br />place</span><i>✳</i></div>
+          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+        </div>
+
+        <form class="search-box" id="domain-form">
+          <label class="sr-only" for="domain-input">Enter a domain name</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="domain-input" name="domain" type="text" placeholder="Type a name, like kindred.com" autocomplete="url" spellcheck="false" />
+          <button type="submit">Search domains <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="search-hint"><span aria-hidden="true">✦</span> Try a name you love. We’ll check the registry and find a good place to buy it.</p>
+      </section>
+
+      <section class="results" id="compare" aria-labelledby="results-title">
+        <div class="section-top">
+          <div>
+            <p class="section-kicker">THE SHORTLIST <span>01 — 03</span></p>
+            <h2 id="results-title">Good names. Better prices.</h2>
+          </div>
+          <div class="result-meta">
+            <span class="domain-chip" id="searched-domain">.COM PRICE SNAPSHOT</span>
+            <span class="sort-label">SORTED BY RENEWAL PRICE <span aria-hidden="true">↓</span></span>
+          </div>
+        </div>
+        <div class="result-note" id="result-message" role="status" aria-live="polite">
+          Prices shown are indicative .com rates. Search a name to check its registry status.
+        </div>
+        <div class="provider-list" id="provider-list" aria-live="polite"></div>
+        <p class="price-disclaimer">Indicative USD pricing; promos, taxes, and registry fees may change. Always confirm the final price with the registrar. Availability checks use public registry data and aren’t a guarantee of purchase.</p>
+        <div class="source-row">
+          <span>PRICE SNAPSHOT <b>·</b> OCT 2026</span>
+          <a href="https://www.best-domain-registrars.com/tlds/com/" target="_blank" rel="noopener noreferrer">See pricing source <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
-      <section class="studio" aria-label="Audio visualizer studio">
-        <div class="studio-topline">
-          <div class="studio-heading"><span class="studio-index">01</span><h2>THE SOUND STAGE</h2><span class="studio-status" id="engine-status"><i></i> AWAITING AUDIO</span></div>
-          <div class="stage-tools">
-            <span class="stage-hint"><span class="hint-cursor">↖</span> MOVE YOUR CURSOR THROUGH THE FIELD</span>
-            <label class="frame-select"><span>FRAME</span>
-              <select id="frame-format" aria-label="Video frame format">
-                <option value="landscape">LANDSCAPE 16:9</option>
-                <option value="square">SQUARE 1:1</option>
-                <option value="portrait">PORTRAIT 9:16</option>
-              </select>
-            </label>
-          </div>
+      <section class="trust-strip" aria-label="How Domain Scout works">
+        <div class="trust-item">
+          <span class="trust-icon mint" aria-hidden="true">↗</span>
+          <span><b>Know the renewal</b><small>No first-year price surprises.</small></span>
         </div>
-
-        <div class="stage" id="stage">
-          <canvas id="visualizer" aria-label="Animated audio-reactive visual preview"></canvas>
-          <div class="stage-grain" aria-hidden="true"></div>
-          <div class="stage-empty" id="stage-empty"><span class="empty-orbit">◉</span><p>DROP A SOUND<br />INTO THE FIELD</p><span>mp3 · wav · m4a · ogg · more</span></div>
-          <div class="stage-flash" id="stage-flash" aria-hidden="true"></div>
+        <div class="trust-item">
+          <span class="trust-icon peach" aria-hidden="true">◎</span>
+          <span><b>Check the registry</b><small>A quick signal before you click through.</small></span>
         </div>
-
-        <div class="track-row">
-          <div class="track-info">
-            <button class="play-button" id="play-button" type="button" aria-label="Choose an audio file"><span id="play-symbol">↑</span></button>
-            <div class="track-copy"><span id="track-name">NO TRACK LOADED</span><small id="track-subtitle">Choose audio from your device to begin</small></div>
-          </div>
-          <div class="transport">
-            <span class="timecode" id="current-time">00:00</span>
-            <input id="seek-bar" type="range" min="0" max="1000" value="0" aria-label="Seek through audio" disabled />
-            <span class="timecode" id="duration-time">00:00</span>
-          </div>
-          <div class="track-actions">
-            <button class="text-action" id="change-audio" type="button"><span aria-hidden="true">＋</span> CHANGE AUDIO</button>
-            <input id="audio-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" hidden />
-          </div>
+        <div class="trust-item">
+          <span class="trust-icon lavender" aria-hidden="true">♡</span>
+          <span><b>Read real reviews</b><small>Go straight to independent feedback.</small></span>
         </div>
-
-        <audio id="audio-player" preload="metadata" hidden></audio>
-
-        <div class="control-deck">
-          <div class="deck-section mode-section">
-            <p class="deck-label"><span>02</span> SHAPE <i> / </i> VISUAL FORM</p>
-            <div class="mode-switch" role="group" aria-label="Visual form">
-              <button type="button" class="mode-button is-selected" data-mode="bloom" aria-pressed="true"><span class="mode-icon mode-bloom">✳</span> BLOOM</button>
-              <button type="button" class="mode-button" data-mode="orbit" aria-pressed="false"><span class="mode-icon mode-orbit">◎</span> ORBIT</button>
-              <button type="button" class="mode-button" data-mode="signal" aria-pressed="false"><span class="mode-icon mode-signal">∿</span> SIGNAL</button>
-            </div>
-            <div class="palette-row">
-              <span class="palette-label">LIGHT</span>
-              <button class="swatch is-selected" type="button" data-palette="afterglow" aria-label="Afterglow palette" aria-pressed="true"><i></i></button>
-              <button class="swatch" type="button" data-palette="ultraviolet" aria-label="Ultraviolet palette" aria-pressed="false"><i></i></button>
-              <button class="swatch" type="button" data-palette="deepsea" aria-label="Deep sea palette" aria-pressed="false"><i></i></button>
-              <button class="swatch" type="button" data-palette="acid" aria-label="Acid garden palette" aria-pressed="false"><i></i></button>
-            </div>
-          </div>
-
-          <div class="deck-section title-section">
-            <p class="deck-label"><span>03</span> NAME <i> / </i> YOUR SIGNAL</p>
-            <label class="title-input-wrap" for="visual-title"><span>ON-SCREEN TITLE</span><input id="visual-title" type="text" maxlength="42" placeholder="A little corner of the internet" /></label>
-            <p class="small-note">Optional title, drawn into your export</p>
-          </div>
-
-          <div class="deck-section energy-section">
-            <p class="deck-label"><span>04</span> TUNE <i> / </i> THE FEELING</p>
-            <label class="slider-label" for="energy-slider"><span>RESPONSE</span><output id="energy-value">68%</output></label>
-            <input class="energy-slider" id="energy-slider" type="range" min="15" max="100" value="68" />
-            <p class="small-note">How much the sound moves the image</p>
-          </div>
-
-          <div class="deck-section export-section">
-            <p class="deck-label"><span>05</span> TAKE <i> / </i> IT WITH YOU</p>
-            <button class="export-button" id="export-video" type="button" disabled><span class="export-glyph" aria-hidden="true">◉</span><span><b>EXPORT VIDEO</b><small>Audio + image · WebM</small></span><span class="export-arrow" aria-hidden="true">↗</span></button>
-            <button class="frame-button" id="save-frame" type="button"><span aria-hidden="true">▧</span> SAVE STILL FRAME <span>PNG</span></button>
-          </div>
-        </div>
-
-        <div class="export-progress" id="export-progress" hidden>
-          <div class="export-progress-copy"><span id="export-message">RENDERING YOUR WORLD…</span><span id="export-clock">00:00</span></div>
-          <div class="export-progress-track"><span id="export-fill"></span></div>
-        </div>
-        <div class="export-result" id="export-result" hidden>
-          <span class="result-mark">✳</span><span id="export-result-text">Your video is ready.</span><a id="download-video" class="result-link" download="aftertone.webm">SAVE VIDEO ↓</a><button id="dismiss-export" class="dismiss-button" aria-label="Dismiss export" type="button">×</button>
-        </div>
-        <p class="error-message" id="error-message" role="alert" hidden></p>
       </section>
 
-      <section class="footer-note">
-        <p><span>✳</span> Made for the voices, songs and strange little sounds worth sharing.</p>
-        <p>YOUR AUDIO NEVER LEAVES THIS DEVICE <span class="note-dot">●</span></p>
+      <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+        <div class="review-heading">
+          <div>
+            <p class="section-kicker">A LITTLE PEACE OF MIND <span>BEFORE YOU BUY</span></p>
+            <h2 id="reviews-title">Don’t just take our word for it.</h2>
+          </div>
+          <p>See what customers are saying on independent review sites. We link you straight to the source — no made-up star scores, no cherry-picked quotes.</p>
+        </div>
+        <div class="review-grid" id="review-grid"></div>
+      </section>
+
+      <section class="bottom-cta">
+        <div class="bottom-star" aria-hidden="true">✳</div>
+        <div><p class="section-kicker">THE INTERNET COULD USE YOUR IDEA</p><h2>Go on. Make it real.</h2></div>
+        <a href="#search">Find your domain <span aria-hidden="true">↗</span></a>
       </section>
     </main>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer>
+      <a class="brand footer-brand" href="#" aria-label="Domain Scout home">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>domain<span class="brand-dot">.</span>scout</span>
+      </a>
+      <span>Independent picks for your little corner of the internet.</span>
+      <span class="footer-note">Prices can change. Check at checkout.</span>
+    </footer>
     <script src="script.js"></script>
   </body>
 </html>
