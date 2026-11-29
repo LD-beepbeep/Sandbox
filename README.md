@@ -1,13 +1,11 @@
 # Domain Scout
 
-Domain Scout is a responsive, static domain-name comparison page. It checks a name against public RDAP registry data, compares indicative `.com` first-year and renewal prices from Spaceship, Cloudflare, Dynadot, Porkbun, Namecheap, NameSilo, and Hover, and links directly to each registrar and its Trustpilot reviews.
+Domain Scout is a responsive, static domain-name search and price-guide page. Search a name to check `.com`, `.be`, `.eu`, `.net`, and `.org` registry records via RDAP, compare available price guides in euros, and open Belgian, European, and international registrars. The comparison includes 23 providers; search or filter by location, sort by first-year or renewal guide, save favourites in this browser, and filter to providers with a listed guide price.
 
-Open `index.html` or serve the repository root with any static web server. Search for a full domain such as `kindred.com`. The registry lookup requires a network connection and may be blocked by browser or registry CORS policies; if it fails, the registrar links remain available.
+Open `index.html` or serve the repository root with any static web server. The registry check needs a network connection and can be affected by browser or registry availability. A missing RDAP record is only an early signal, not a reservation or guarantee that a registrar will sell the domain. Use `/` or `Ctrl`/`Cmd` + `K` to focus the registrar filter.
 
-## Pricing and coverage
+## Pricing
 
-Prices are an indicative USD snapshot checked in November 2026, not live quotes. Promotions, taxes, registry fees, and renewal terms can change. NameSilo's listed price is its standard rate; its discount program may offer lower pricing. Confirm the full price with the registrar before purchasing. This static demo compares seven registrars for `.com`; it is not connected to a 1,000-provider pricing feed. A genuine large-scale, live comparison would need a maintained provider/TLD dataset and an API or backend for normalized prices and availability.
+This static site does not have registrar credentials or access to a shared live-quote API. It therefore shows indicative reference prices where available and links to each registrar for a current checkout quote; it does not claim that displayed rates are live offers. USD-based `.com` and OVHcloud guide prices are converted to EUR using Frankfurter's latest available reference rate. If the exchange-rate request fails, a clearly labelled estimated conversion is used. Combell's displayed `.be` and `.com` entry prices are promotional euro reference prices; renewal rates must be checked with Combell.
 
-The price snapshot is based on public registrar pricing and independent comparison pages, including [Namecheap's November price update](https://www.namecheap.com/support/knowledgebase/article.aspx/10840/2201/com-price-change-november-1-2026/), [NameSilo's standard pricing update](https://www.namesilo.com/blog/en/discount-program/why-com-prices-went-up-in-2026-and-how-to-pay-less), and [November .com price changes](https://www.best-domain-registrars.com/com-price-increase-2026/). Prices should be rechecked before a purchase.
-
-Availability results are registry signals, not reservations or a guarantee that a registrar will sell the name. The review links open independent customer-review pages; review text and star scores are not copied or fabricated here.
+Promotions, VAT, registry fees, renewal terms, and the final total can vary. Always verify the current price, tax, and renewal at the provider before purchasing. Providers without a price for the selected extension are still listed with a direct route to their current pricing or search page.
